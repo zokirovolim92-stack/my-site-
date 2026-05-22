@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chapterly Books - Online Bookshop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+    <script async src="https://pay.google.com/gp/p/js/pay.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Library home">
+        <span class="brand-mark">C</span>
+        <span>Olimjon Books</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#catalog">Catalog</a>
+        <a href="#bundles">Bundles</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#my-books">My Books</a>
+      </nav>
+      <div class="header-actions">
+        <div id="google-login-container"></div>
+        <div id="user-profile" class="user-profile" data-user-profile style="display: none;">
+          <img id="user-avatar" class="user-avatar" alt="User avatar" />
+          <span id="user-name" class="user-name"></span>
+          <button id="logout-button" class="logout-button" type="button">Logout</button>
+        </div>
+        <button class="cart-button" type="button" data-open-cart aria-label="Open cart">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-count" data-cart-count>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Independent digital bookstore</p>
+          <h1>Premium e-books for sharper work, calmer days, and better ideas.</h1>
+          <p class="hero-text">
+            Download beautifully designed guides instantly. Build your library with practical reads for business,
+            creativity, wellness, and modern skills.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#catalog">Shop e-books</a>
+            <a class="secondary-action" href="#bundles">View bundles</a>
+          </div>
+        </div>
+        <div class="hero-shelf" aria-label="Featured e-book covers">
+          <div class="hero-cover hero-cover-1">📚</div>
+          <div class="hero-cover hero-cover-2">📖</div>
+          <div class="hero-cover hero-cover-3">✨</div>
+        </div>
+      </section>
+
+      <section class="trust-strip" aria-label="Store benefits">
+        <div>
+          <strong>Instant downloads</strong>
+          <span>PDF, EPUB, and MOBI included</span>
+        </div>
+        <div>
+          <strong>Secure checkout</strong>
+          <span>Safe payment with Stripe, PayPal & Google Pay</span>
+        </div>
+        <div>
+          <strong>Lifetime updates</strong>
+          <span>Fresh editions in your inbox</span>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="catalog">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Browse the latest titles</h2>
+          </div>
+          <label class="search-box">
+            <span>Search</span>
+            <input type="search" data-search placeholder="Title, author, or topic" />
+          </label>
+        </div>
+
+        <div class="filter-bar" aria-label="Filter e-books">
+          <button class="filter-button active" type="button" data-filter="All">All</button>
+          <button class="filter-button" type="button" data-filter="Business">Business</button>
+          <button class="filter-button" type="button" data-filter="Creativity">Creativity</button>
+          <button class="filter-button" type="button" data-filter="Wellness">Wellness</button>
+          <button class="filter-button" type="button" data-filter="Tech">Tech</button>
+        </div>
+
+        <div class="book-grid" data-book-grid></div>
+      </section>
+
+      <section class="bundle-section" id="bundles">
+        <div class="bundle-copy">
+          <p class="eyebrow">Best value</p>
+          <h2>Build a launch-ready library in one click.</h2>
+          <p>
+            Get six practical guides for founders, creators, and solo operators. Includes editable worksheets and
+            future editions.
+          </p>
+        </div>
+        <div class="bundle-panel">
+          <span class="bundle-badge">Save 35%</span>
+          <h3>Creator Business Bundle</h3>
+          <p>Growth, launch, focus, pricing, content strategy, and digital products.</p>
+          <div class="bundle-price">
+            <span>$49</span>
+            <del>$76</del>
+          </div>
+          <button class="primary-action full-width" type="button" data-add-bundle>Add bundle to cart</button>
+        </div>
+      </section>
+
+      <section class="benefits-section" id="benefits">
+        <article>
+          <h3>Readable on every device</h3>
+          <p>Each purchase includes formats for Kindle, tablets, phones, and desktop reading apps.</p>
+        </article>
+        <article>
+          <h3>Designed for action</h3>
+          <p>Short chapters, clear frameworks, and printable worksheets keep every title practical.</p>
+        </article>
+        <article>
+          <h3>Owned by Olimjon Zokirov</h3>
+          <p>No subscription lock-in. Download your files and keep your library forever.</p>
+        </article>
+
+    
+
+      </section>
+
+      <section class="my-books-section" id="my-books">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Personal Library</p>
+            <h2>My Books & Reading History</h2>
+          </div>
+          <button id="clear-history-button" class="secondary-action" type="button" style="display: none;">Clear History</button>
+        </div>
+
+        <div class="my-books-tabs">
+          <button class="tab-button active" type="button" data-tab="purchased">Purchased</button>
+          <button class="tab-button" type="button" data-tab="reading">Reading</button>
+          <button class="tab-button" type="button" data-tab="completed">Completed</button>
+        </div>
+
+        <div class="my-books-content">
+          <div id="purchased-books" class="tab-content active">
+            <div class="books-grid" data-purchased-grid></div>
+            <p class="empty-state">No purchased books yet. <a href="#catalog">Start shopping!</a></p>
+          </div>
+
+          <div id="reading-books" class="tab-content">
+            <div class="books-grid" data-reading-grid></div>
+            <p class="empty-state">You haven't started reading any books yet.</p>
+          </div>
+
+          <div id="completed-books" class="tab-content">
+            <div class="books-grid" data-completed-grid></div>
+            <p class="empty-state">You haven't completed any books yet.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="publish-section" id="publish-books">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Author Program</p>
+            <h2>Publish Your Book</h2>
+            <p class="section-description">Share your knowledge with our community. Upload your PDF book and start earning!</p>
+          </div>
+          <button id="publish-book-button" class="primary-action" type="button" style="display: none;">📖 Publish Book</button>
+        </div>
+        <div class="published-books-grid" data-published-grid></div>
+        <p class="empty-state" id="no-published-books" style="text-align: center; padding: 40px 20px;">🔓 Login to publish your book and earn money!</p>
+      </section>
+
+      <!-- Publish Modal -->
+      <div id="publish-modal" class="modal" style="display: none;">
+        <div class="modal-backdrop" data-close-publish></div>
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2>Publish Your Book</h2>
+            <button class="icon-button" type="button" data-close-publish aria-label="Close">✕</button>
+          </div>
+          <form id="publish-form" class="publish-form">
+            <div class="form-group">
+              <label for="book-title">Book Title *</label>
+              <input type="text" id="book-title" placeholder="Enter book title" required />
+            </div>
+            <div class="form-group">
+              <label for="book-description">Description *</label>
+              <textarea id="book-description" placeholder="Describe your book" rows="4" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-category">Category *</label>
+                <select id="book-category" required>
+                  <option value="">Select category</option>
+                  <option value="Business">Business</option>
+                  <option value="Creativity">Creativity</option>
+                  <option value="Wellness">Wellness</option>
+                  <option value="Tech">Tech</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="book-price">Price (USD) *</label>
+                <input type="number" id="book-price" placeholder="9.99" min="0.99" max="99.99" step="0.01" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="book-pdf">PDF File *</label>
+              <input type="file" id="book-pdf" accept=".pdf" required />
+              <small>Maximum file size: 50MB</small>
+            </div>
+            <button type="submit" class="primary-action full-width">Publish Book</button>
+          </form>
+        </div>
+      </div>
+
+      <section class="maps-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Find Us</p>
+            <h2>Nearest Bookstores</h2>
+          </div>
+        </div>
+        <div id="google-map" class="google-map"></div>
+        <div class="map-info">
+          <p>📍 Enable location to find the nearest bookstores and delivery partners near you.</p>
+          <button id="use-my-location" class="primary-action" type="button">Use My Location</button>
+        </div>
+      </section>
+
+      <footer class="developer-section">
+        <div class="footer-content">
+          <p class="footer-text">Made with ❤️ by a passionate developer</p>
+          <a href="https://t.me/hacker_tjkkk" class="developer-button" target="_blank" rel="noopener noreferrer">👨‍💻 О разработчики</a>
+        </div>
+      </footer>
+    </main>
+
+    <aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+      <div class="cart-backdrop" data-close-cart></div>
+      <div class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-header">
+          <h2 id="cart-title">Your cart</h2>
+          <button class="icon-button" type="button" data-close-cart aria-label="Close cart">✕</button>
+        </div>
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-empty" data-cart-empty>Your cart is empty.</div>
+        <div class="cart-footer">
+          <div class="cart-total">
+            <span>Total</span>
+            <strong data-cart-total>$0.00</strong>
+          </div>
+          <div class="payment-methods">
+            <button class="primary-action full-width" type="button" data-checkout-stripe>💳 Pay with Stripe</button>
+            <button class="secondary-action full-width" type="button" data-checkout-paypal>🅿️ Pay with PayPal</button>
+            <div id="google-pay-button" class="google-pay-button-container"></div>
+          </div>
+          <p class="payment-note">🔒 Secure payment processing. Your data is encrypted.</p>
+        </div>
+      </div>
+    </aside>
+
+    <script src="script.js"></script>
+  </body>
+</html>
